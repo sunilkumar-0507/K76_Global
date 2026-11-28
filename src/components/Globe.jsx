@@ -4,8 +4,8 @@ import { geoEquirectangular, geoPath, geoGraticule10 } from 'd3-geo'
 import { feature } from 'topojson-client'
 
 const DEG = Math.PI / 180
-const CYAN = new THREE.Color('#3b7bff')
-const GOLD = new THREE.Color('#a4c639')
+const CYAN = new THREE.Color('#e11d2e')
+const GOLD = new THREE.Color('#e8eaee')
 
 // lat/lon → point on unit sphere, matching three.js SphereGeometry UVs
 const toVec = (lat, lon, r = 1) =>
@@ -23,7 +23,7 @@ function loadLand() {
       const topo = mod.default || mod
       const land = feature(topo, topo.objects.land)
 
-      // Colour texture: dark ocean, deep-blue continents, cyan coastlines
+      // Colour texture: graphite ocean, gunmetal continents, red coastlines
       const W = 4096
       const H = 2048
       const tex = document.createElement('canvas')
@@ -33,25 +33,25 @@ function loadLand() {
       const path = geoPath(geoEquirectangular().scale(W / (2 * Math.PI)).translate([W / 2, H / 2]), ctx)
 
       const ocean = ctx.createLinearGradient(0, 0, 0, H)
-      ocean.addColorStop(0, '#071a3a')
-      ocean.addColorStop(0.5, '#040f20')
-      ocean.addColorStop(1, '#071a3a')
+      ocean.addColorStop(0, '#141416')
+      ocean.addColorStop(0.5, '#080809')
+      ocean.addColorStop(1, '#141416')
       ctx.fillStyle = ocean
       ctx.fillRect(0, 0, W, H)
 
       ctx.beginPath()
       path(geoGraticule10())
-      ctx.strokeStyle = 'rgba(59,123,255,0.10)'
+      ctx.strokeStyle = 'rgba(225, 29, 46,0.10)'
       ctx.lineWidth = 1.4
       ctx.stroke()
 
       ctx.beginPath()
       path(land)
-      ctx.fillStyle = '#0d2c66'
+      ctx.fillStyle = '#2a2b30'
       ctx.fill()
-      ctx.shadowColor = 'rgba(59,123,255,0.9)'
+      ctx.shadowColor = 'rgba(225, 29, 46,0.9)'
       ctx.shadowBlur = 10
-      ctx.strokeStyle = 'rgba(120,160,255,0.75)'
+      ctx.strokeStyle = 'rgba(255,90,102,0.75)'
       ctx.lineWidth = 2.4
       ctx.stroke()
 
@@ -114,14 +114,14 @@ function labelSprite(text) {
   g.font = '500 38px "IBM Plex Mono", monospace'
   g.textBaseline = 'middle'
   const w = g.measureText(text).width + 56
-  g.fillStyle = 'rgba(4,8,18,0.72)'
-  g.strokeStyle = 'rgba(164,198,57,0.6)'
+  g.fillStyle = 'rgba(8,8,9,0.78)'
+  g.strokeStyle = 'rgba(214, 217, 224,0.6)'
   g.lineWidth = 3
   g.beginPath()
   g.roundRect(4, 14, w, 68, 34)
   g.fill()
   g.stroke()
-  g.fillStyle = '#eef2f8'
+  g.fillStyle = '#f3f3f4'
   g.fillText(text, 32, 50)
   const tex = new THREE.CanvasTexture(c)
   tex.colorSpace = THREE.SRGBColorSpace
@@ -204,11 +204,11 @@ export default function Globe({
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100)
 
-    scene.add(new THREE.AmbientLight(0x9fb2ff, 0.55))
+    scene.add(new THREE.AmbientLight(0xd8d9de, 0.55))
     const sun = new THREE.DirectionalLight(0xffffff, 1.6)
     sun.position.set(-3, 2, 4)
     scene.add(sun)
-    const fill = new THREE.DirectionalLight(0x8b46d8, 0.55)
+    const fill = new THREE.DirectionalLight(0xb3121f, 0.6)
     fill.position.set(4, -1, -2)
     scene.add(fill)
 
@@ -223,7 +223,7 @@ export default function Globe({
 
     // Earth
     const earthMat = track(
-      new THREE.MeshPhongMaterial({ color: 0x0a1a33, shininess: 18, specular: new THREE.Color(0x1b4a7a) }),
+      new THREE.MeshPhongMaterial({ color: 0x161618, shininess: 22, specular: new THREE.Color(0x5a5c62) }),
     )
     const earth = new THREE.Mesh(track(new THREE.SphereGeometry(1, 128, 128)), earthMat)
     globe.add(earth)
@@ -249,7 +249,7 @@ export default function Globe({
       sphereGeo,
       track(
         new THREE.ShaderMaterial({
-          uniforms: { uColor: { value: new THREE.Color('#3f6fff') } },
+          uniforms: { uColor: { value: new THREE.Color('#ff2a3a') } },
           vertexShader: fresnelVert,
           fragmentShader: haloFrag,
           side: THREE.BackSide,
@@ -341,7 +341,7 @@ export default function Globe({
           new THREE.PointsMaterial({
             size: 0.011,
             map: sprite,
-            color: 0x8fe8ff,
+            color: 0xff8a94,
             transparent: true,
             opacity: 0.55,
             depthWrite: false,

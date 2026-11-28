@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { Fragment, useRef } from 'react'
 import { motion, useMotionTemplate, useScroll, useTransform } from 'framer-motion'
 
 const ease = [0.22, 1, 0.36, 1]
@@ -33,15 +33,17 @@ export function SplitTitle({ text, as = 'h2', className = '', delay = 0, accent 
       aria-label={text}
     >
       {words.map((word, i) => (
-        <span className="mask" key={i} aria-hidden="true">
-          <motion.span
-            className={accent.includes(i) ? 'grad-text' : undefined}
-            variants={{ hidden: { y: '110%' }, show: { y: '0%', transition: { duration: 0.9, ease } } }}
-          >
-            {word}
-          </motion.span>
+        <Fragment key={i}>
+          <span className="mask" aria-hidden="true">
+            <motion.span
+              className={accent.includes(i) ? 'grad-text' : undefined}
+              variants={{ hidden: { y: '110%' }, show: { y: '0%', transition: { duration: 0.9, ease } } }}
+            >
+              {word}
+            </motion.span>
+          </span>
           {i < words.length - 1 ? ' ' : ''}
-        </span>
+        </Fragment>
       ))}
     </Tag>
   )
