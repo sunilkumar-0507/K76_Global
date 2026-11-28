@@ -69,7 +69,7 @@ function Word({ word, progress, range }) {
 }
 
 /** Pinned, scroll-scrubbed cinematic statement between scenes. */
-export function Statement({ index, text }) {
+export function Statement({ text }) {
   const ref = useRef(null)
   // Track the whole pass (entering → pinned → leaving) so the line scrolls
   // in with the page and hands off directly to the next scene.
@@ -85,7 +85,6 @@ export function Statement({ index, text }) {
     <section ref={ref} className="statement" aria-label={text}>
       <div className="statement__sticky">
         <motion.div className="statement__inner" style={{ opacity, scale, filter }} aria-hidden="true">
-          <span className="statement__index">{String(index).padStart(2, '0')}</span>
           <p className="statement__text">
             {words.map((w, i) => {
               const start = 0.2 + (i / words.length) * 0.32

@@ -22,21 +22,21 @@ export default function App() {
       <Nav />
       <main className="page">
         <Hero />
-        <Statement index={1} text={statements[0]} />
+        <Statement text={statements[0]} />
         <Vision />
-        <Statement index={2} text={statements[1]} />
+        <Statement text={statements[1]} />
         <ServiceSection data={marketing} tone="gold" />
-        <Statement index={3} text={statements[2]} />
+        <Statement text={statements[2]} />
         <ServiceSection data={software} tone="cyan" reverse />
-        <Statement index={4} text={statements[3]} />
+        <Statement text={statements[3]} />
         <Combination />
         <Why />
-        <Statement index={5} text={statements[4]} />
+        <Statement text={statements[4]} />
         <Process />
         <Industries />
         <GlobalReach />
         <Portfolio />
-        <Statement index={6} text={statements[5]} />
+        <Statement text={statements[5]} />
         <FinalCTA />
         <Contact />
       </main>
