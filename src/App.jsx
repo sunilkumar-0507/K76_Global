@@ -7,7 +7,7 @@ import Vision from './components/Vision'
 import { ServiceSection } from './components/Services'
 import Combination from './components/Combination'
 import { Why, Process, Industries } from './components/Approach'
-import { GlobalReach, Portfolio, FinalCTA, Contact, Footer } from './components/Closing'
+import { GlobalReach, Portfolio, FinalCTA, Contact } from './components/Closing'
 import { Statement } from './components/motion'
 import { initSmoothScroll } from './lib/smoothScroll'
 import { statements, marketing, software } from './data/content'
@@ -40,7 +40,6 @@ export default function App() {
         <FinalCTA />
         <Contact />
       </main>
-      <Footer />
     </MotionConfig>
   )
 }

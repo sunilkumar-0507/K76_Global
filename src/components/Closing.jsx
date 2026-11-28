@@ -1,9 +1,8 @@
 import { lazy, Suspense, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Logo } from './Nav'
 import { Button, Eyebrow, Reveal, SplitTitle, Arrow } from './motion'
 import { sendEnquiry } from '../lib/sendEnquiry'
-import { markets, globeMarkers, globeArcs, workCategories, budgets, nav } from '../data/content'
+import { markets, globeMarkers, globeArcs, workCategories, budgets } from '../data/content'
 
 const Globe = lazy(() => import('./Globe'))
 
@@ -337,48 +336,5 @@ export function Contact() {
         </Reveal>
       </div>
     </section>
-  )
-}
-
-export function Footer() {
-  return (
-    <footer className="footer">
-      <div className="container">
-        <div className="footer__brand">
-          <p className="footer__mega" aria-hidden="true">
-            K76 <span className="grad-text">GLOBAL</span>
-          </p>
-          <p className="footer__tagline">BUILD. MARKET. SCALE.</p>
-          <p className="muted">Your Global Digital Growth & Technology Partner.</p>
-        </div>
-        <div className="footer__cols">
-          <div className="footer__logo">
-            <Logo />
-          </div>
-          <nav aria-label="Footer">
-            <h4>Explore</h4>
-            <ul>
-              {nav.map((n) => (
-                <li key={n.href}>
-                  <a href={n.href}>{n.label}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div>
-            <h4>Our Expertise</h4>
-            <ul>
-              <li><a href="#services">Digital Marketing</a></li>
-              <li><a href="#software">Software Development</a></li>
-              <li><a href="#software">AI & Automation</a></li>
-            </ul>
-          </div>
-        </div>
-        <div className="footer__bottom">
-          <span>© 2026 K76 Global. All Rights Reserved.</span>
-          <a href="#home">Back to top ↑</a>
-        </div>
-      </div>
-    </footer>
   )
 }
