@@ -1,0 +1,322 @@
+/* K76 Global social covers — race car + number. Pure black & white. */
+:root {
+  --display: 'Anton', Impact, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --stroke: rgba(255, 255, 255, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis-weight: none;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+.banner {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(ellipse 70% 90% at 70% 40%, #1c1c1c, transparent 70%),
+    radial-gradient(ellipse 60% 60% at 10% 110%, #111, transparent 70%), #000;
+}
+
+/* Fine asphalt grain */
+.banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Shared pieces ---------- */
+.streaks span {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55) 70%, transparent);
+  opacity: 0.3;
+}
+
+.num {
+  position: absolute;
+  font-family: var(--display);
+  font-size: 128vh;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 0.45vh var(--stroke);
+  pointer-events: none;
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 2.2vh;
+}
+
+.mark img {
+  height: 11vh;
+  width: auto;
+}
+
+.mark span {
+  padding-left: 2.2vh;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 3.4vh;
+  letter-spacing: 0.42em;
+}
+
+.tag {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 12.5vh;
+  line-height: 1;
+  letter-spacing: 0.005em;
+}
+
+.tag span {
+  display: block;
+}
+
+.outline {
+  --o: max(1px, 0.32vh);
+  color: #000;
+  text-shadow: var(--o) 0 #fff, calc(var(--o) * -1) 0 #fff, 0 var(--o) #fff, 0 calc(var(--o) * -1) #fff,
+    var(--o) var(--o) #fff, calc(var(--o) * -1) var(--o) #fff, var(--o) calc(var(--o) * -1) #fff,
+    calc(var(--o) * -1) calc(var(--o) * -1) #fff;
+}
+
+.sub {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 3.1vh;
+  letter-spacing: 0.18em;
+  color: #bdbdbd;
+}
+
+.car {
+  position: absolute;
+  z-index: 2;
+}
+
+/* Car parts (mirrors the site's .racecar styles) */
+.racecar {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.racecar__num {
+  font-family: var(--display);
+  font-size: 21px;
+  fill: #000;
+}
+
+.racecar__head {
+  fill: #fff;
+  filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px rgba(255, 255, 255, 0.7));
+}
+
+.racecar__tail {
+  fill: #fff;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+}
+
+.checker {
+  background: repeating-conic-gradient(#fff 0 25%, #000 0 50%) 0 0 / var(--sq) var(--sq);
+}
+
+/* ---------- A. Pole position: copy centre-left, car right, 76 behind ---------- */
+.banner--pole .num {
+  right: 3vw;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.banner--pole .copy {
+  position: absolute;
+  z-index: 3;
+  left: 27vw;
+  top: 50%;
+  transform: translateY(-54%);
+  display: grid;
+  gap: 4vh;
+}
+
+.banner--pole .car {
+  right: 3vw;
+  bottom: 13vh;
+  width: min(40vw, 150vh);
+}
+
+.banner--pole .startline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4.4vh;
+  background: repeating-conic-gradient(#fff 0 25%, #000 0 50%) 0 0 / 4.4vh 4.4vh;
+}
+
+/* ---------- B. Finish line: car crossing a chequered band, copy right ---------- */
+.banner--finish .finishline {
+  position: absolute;
+  top: -10vh;
+  bottom: -10vh;
+  left: 36vw;
+  width: 7vh;
+  transform: skewX(-14deg);
+  background: repeating-conic-gradient(#fff 0 25%, #000 0 50%) 0 0 / 3.5vh 3.5vh;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+}
+
+.banner--finish .num {
+  left: 24vw;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.banner--finish .car {
+  left: 26vw;
+  bottom: 12vh;
+  width: min(38vw, 145vh);
+}
+
+.banner--finish .copy {
+  position: absolute;
+  z-index: 3;
+  right: 4vw;
+  top: 50%;
+  transform: translateY(-52%);
+  display: grid;
+  justify-items: end;
+  gap: 4vh;
+  text-align: right;
+}
+
+/* ---------- C. Trackside board: tilted white board, car in front ---------- */
+.banner--board .board {
+  position: absolute;
+  z-index: 1;
+  left: -4vw;
+  right: -4vw;
+  top: 40vh;
+  transform: rotate(-2.4deg);
+  background: #fff;
+  color: #000;
+  border-block: 2px solid #000;
+}
+
+.banner--board .kerb {
+  display: block;
+  height: 3vh;
+  background: repeating-linear-gradient(90deg, #000 0 6vh, #fff 6vh 12vh);
+}
+
+.banner--board .board__text {
+  padding: 2.4vh 0 2.4vh 31vw;
+  font-family: var(--display);
+  font-size: min(17vh, 5.1vw); /* never run past the right edge */
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.banner--board .board__text i {
+  font-style: normal;
+  color: #fff;
+  -webkit-text-stroke: 0.35vh #000;
+}
+
+.banner--board .num {
+  right: 4vw;
+  top: 50%;
+  transform: translateY(-50%);
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.12);
+}
+
+.banner--board .car {
+  right: 3vw;
+  bottom: 8vh;
+  width: min(30vw, 115vh);
+}
+
+.banner--board .copy {
+  position: absolute;
+  z-index: 3;
+  left: 27vw;
+  top: 11vh;
+  display: flex;
+  align-items: center;
+  gap: 4vh;
+}
+
+/* ---------- Ultra-wide (LinkedIn company 1128×191): single-row copy ---------- */
+[data-shape='ultrawide'] .tag span {
+  display: inline;
+}
+
+[data-shape='ultrawide'] .tag {
+  font-size: 15vh;
+  white-space: nowrap;
+}
+
+[data-shape='ultrawide'] .mark img {
+  height: 15vh;
+}
+
+[data-shape='ultrawide'] .sub {
+  font-size: 5vh;
+}
+
+[data-shape='ultrawide'] .mark span {
+  font-size: 4.6vh;
+}
+
+[data-shape='ultrawide'] .banner--board .copy {
+  top: 8vh;
+}
+
+[data-shape='ultrawide'] .banner--board .board {
+  top: 38vh;
+}
+
+/* ---------- Narrow (Facebook 820×312): give the copy room ---------- */
+[data-shape='narrow'] .banner--pole .car {
+  right: 2vw;
+  width: 35vw;
+}
+
+[data-shape='narrow'] .banner--pole .sub,
+[data-shape='narrow'] .banner--finish .sub {
+  font-size: 2.7vh;
+  letter-spacing: 0.12em;
+}
+
+[data-shape='narrow'] .banner--board .car {
+  bottom: 3vh;
+  width: 28vw;
+}

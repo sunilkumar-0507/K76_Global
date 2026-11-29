@@ -735,12 +735,16 @@ textarea {
 }
 
 .hero__grid {
+  /* static so the race number positions against the whole hero */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.hero__copy {
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  align-items: center;
-  gap: 40px;
 }
 
 .hero__kicker {
@@ -783,20 +787,50 @@ textarea {
   color: var(--muted);
 }
 
-.hero__tire {
-  position: relative;
-  width: min(42vw, 600px);
-  justify-self: end;
+/* Full-bleed race photo */
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #000;
 }
 
-.hero__shadow {
+.hero__photo picture,
+.hero__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__photo img {
+  object-fit: cover;
+  object-position: 70% 42%;
+}
+
+/* Fade to black behind the copy, top (nav) and bottom (start line) */
+.hero__photo-shade {
   position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: -6%;
-  height: 8%;
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.16), transparent 70%);
-  filter: blur(8px);
+  inset: 0;
+  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.92) 24%, rgba(0, 0, 0, 0.55) 46%, rgba(0, 0, 0, 0.05) 70%, rgba(0, 0, 0, 0.25) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, transparent 22%, transparent 70%, #000 100%);
+}
+
+/* Giant outlined race number over the photo */
+.hero__number {
+  position: absolute;
+  right: 2vw;
+  top: 50%;
+  translate: 0 -58%;
+  z-index: 0;
+  font-family: var(--display);
+  font-size: clamp(14rem, 30vw, 30rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.16);
+  letter-spacing: -0.02em;
+  pointer-events: none;
+  user-select: none;
 }
 
 .scroll-cue {
@@ -2037,11 +2071,30 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .hero__tire {
-    order: -1;
-    width: min(70vw, 400px);
-    justify-self: center;
-    margin-bottom: 10px;
+  /* Phones/tablets: photo on top showing the car, copy below on black */
+  .hero {
+    align-items: flex-end;
+    padding-top: calc(52vw + 70px);
+  }
+
+  .hero__photo {
+    bottom: auto;
+    height: calc(62vw + 90px);
+  }
+
+  .hero__photo img {
+    object-position: 55% 50%;
+  }
+
+  .hero__photo-shade {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 25%, transparent 55%, #000 100%);
+  }
+
+  .hero__number {
+    top: 70px;
+    right: 3vw;
+    translate: none;
+    font-size: clamp(8rem, 40vw, 15rem);
   }
 
   .scroll-cue {
@@ -2208,8 +2261,8 @@ textarea {
   }
 
   .combo__label {
-    font-size: 0.62rem;
-    letter-spacing: 0.16em;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
   }
 
   .grid-start {
@@ -2246,8 +2299,18 @@ textarea {
   /* Labels: tighter tracking so they stay on one line beside their flag */
   .sector {
     gap: 10px;
-    font-size: 0.66rem;
-    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* Even out headline lines so a single word never sits alone */
+  .h1,
+  .h2 {
+    text-wrap: balance;
+  }
+
+  .logo {
+    padding-block: 8px;
   }
 
   .combo__head .sector,
@@ -2256,8 +2319,8 @@ textarea {
   }
 
   .hero__kicker {
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    font-size: clamp(0.68rem, 3.4vw, 0.75rem); /* one line even at 320px */
+    letter-spacing: 0.06em;
   }
 
   /* Long button labels wrap instead of being clipped */

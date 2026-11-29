@@ -1,6 +1,5 @@
 import { useRef } from 'react'
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
-import Tire from './Tire'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { INTRO } from './Splash'
 import { Button, ease } from './ui'
 
@@ -20,18 +19,41 @@ const streaks = [8, 17, 23, 31, 38, 46, 52, 61, 67, 74, 82, 90].map((top, i) => 
 
 export default function Hero() {
   const ref = useRef(null)
-  const { scrollY } = useScroll()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+    const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
 
-  // Rolling the page rolls the tyre.
-  const spin = useSpring(useTransform(scrollY, (v) => v * 0.35), { stiffness: 90, damping: 20 })
-  const tireX = useTransform(scrollYProgress, [0, 1], ['0%', '-35%'])
-  const tireY = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
+  // Photo drifts and slowly zooms as the hero scrolls away.
+  const photoScale = useTransform(scrollYProgress, [0, 1], [1, 1.14])
+  const photoY = useTransform(scrollYProgress, [0, 1], ['0%', '12%'])
+  const numY = useTransform(scrollYProgress, [0, 1], ['0%', '40%'])
   const copyY = useTransform(scrollYProgress, [0, 1], ['0%', '-22%'])
   const copyOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0])
 
   return (
     <section id="home" ref={ref} className="hero">
+      {/* Real photo: Mercedes-AMG GT3 at night, Spa-Francorchamps — by Tom Verdoot on Pexels
+          (pexels.com/photo/14905479), free under the Pexels License. Converted to black & white. */}
+      <motion.div
+        className="hero__photo"
+        aria-hidden="true"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.6, delay: Math.max(0, INTRO - 0.3), ease: 'easeOut' }}
+      >
+        <motion.picture style={{ scale: photoScale, y: photoY }}>
+          <source media="(max-width: 900px)" srcSet="/hero-car-mobile.jpg" />
+          <img
+            src="/hero-car.jpg"
+            srcSet="/hero-car-1280.jpg 1280w, /hero-car.jpg 2400w"
+            sizes="100vw"
+            alt=""
+            width="2400"
+            height="1349"
+            fetchpriority="high"
+          />
+        </motion.picture>
+        <span className="hero__photo-shade" />
+      </motion.div>
+
       <div className="hero__streaks" aria-hidden="true">
         {streaks.map((s, i) => (
           <span
@@ -97,24 +119,16 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        <motion.div className="hero__tire" style={{ x: tireX, y: tireY }}>
-          {/* Rolls in from the right as the lights go out */}
-          <motion.div
-            className="hero__tire-roll"
-            initial={{ x: '85vw', rotate: 720 }}
-            animate={{ x: 0, rotate: 0 }}
-            transition={{ duration: 1.5, delay: INTRO - 0.2, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <Tire spin={spin} />
-          </motion.div>
-          <motion.span
-            className="hero__shadow"
-            aria-hidden="true"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: INTRO + 0.8, duration: 0.8 }}
-          />
-        </motion.div>
+        <motion.span
+          className="hero__number"
+          aria-hidden="true"
+          style={{ y: numY }}
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.4, delay: INTRO + 0.2, ease }}
+        >
+          76
+        </motion.span>
       </div>
 
       <motion.a
