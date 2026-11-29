@@ -14,6 +14,10 @@
   --chrome: linear-gradient(100deg, #ffffff 0%, #d9d9d9 45%, #8a8a8a 100%);
   --kerb: repeating-linear-gradient(90deg, #fff 0 36px, #000 36px 72px);
   --tread: repeating-linear-gradient(90deg, #fff 0 5px, transparent 5px 10px);
+  /* Hero car livery accent + second kerb colour. Monochrome to match the theme;
+     set both to e.g. #e10600 for red racing accents. */
+  --race-accent: #ffffff;
+  --kerb-alt: #161616;
   --display: 'Anton', 'Arial Narrow', Impact, sans-serif;
   --body: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
@@ -787,33 +791,233 @@ textarea {
   color: var(--muted);
 }
 
-/* Full-bleed race photo */
-.hero__photo {
+/* Animated circuit scene (SVG track + SVG car) */
+.hero__scene {
+  /* --tw: track width, --th: its 16:9 height, --hz: where the horizon sits */
+  --tw: 100vw;
+  --th: calc(var(--tw) * 0.5625);
+  --hz: 52svh;
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   background: #000;
+  pointer-events: none;
 }
 
-.hero__photo picture,
-.hero__photo img {
+.hero__env {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.track {
+  position: absolute;
+  right: 0;
+  top: calc(var(--hz) - var(--th) * 0.5778);
   display: block;
-  width: 100%;
-  height: 100%;
+  width: var(--tw);
+  height: var(--th);
+  overflow: visible;
 }
 
-.hero__photo img {
-  object-fit: cover;
-  object-position: 70% 42%;
+.track__map {
+  opacity: 0.06;
+}
+
+.track__lamp {
+  opacity: 0.92;
+}
+
+.track__glow {
+  animation: flood 6s ease-in-out infinite;
+}
+
+@keyframes flood {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  46% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.track__wet {
+  animation: wet 5s ease-in-out infinite alternate;
+}
+
+@keyframes wet {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.kerb-a {
+  fill: #ededed;
+}
+
+.kerb-b {
+  fill: var(--kerb-alt);
+}
+
+/* Low drifting smoke over the track */
+.hero__smoke span {
+  position: absolute;
+  width: 70vw;
+  height: 32vw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.07), transparent);
+  animation: smoke 22s linear infinite;
+}
+
+.hero__smoke span:nth-child(1) {
+  right: -20vw;
+  bottom: -6vw;
+}
+
+.hero__smoke span:nth-child(2) {
+  right: 10vw;
+  bottom: 4vw;
+  animation-delay: -8s;
+}
+
+.hero__smoke span:nth-child(3) {
+  right: 34vw;
+  bottom: -10vw;
+  animation-delay: -15s;
+}
+
+@keyframes smoke {
+  0% {
+    transform: translateX(12%) scale(1);
+    opacity: 0;
+  }
+  20%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-28%) scale(1.3);
+    opacity: 0;
+  }
 }
 
 /* Fade to black behind the copy, top (nav) and bottom (start line) */
-.hero__photo-shade {
+.hero__scene-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.92) 24%, rgba(0, 0, 0, 0.55) 46%, rgba(0, 0, 0, 0.05) 70%, rgba(0, 0, 0, 0.25) 100%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, transparent 22%, transparent 70%, #000 100%);
+  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.9) 24%, rgba(0, 0, 0, 0.45) 46%, transparent 64%),
+    linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.35) 20%, transparent 36%, transparent 84%, #000 100%);
+}
+
+/* The car: settles on the right, on the track */
+.hero__car {
+  /* wheels (88.8% down the car's SVG) sit on the track, just past the kerb */
+  position: absolute;
+  right: 1.5vw;
+  top: calc(var(--hz) + var(--th) * 0.12);
+  translate: 0 -88.8%;
+  z-index: 1;
+  width: min(50vw, 900px);
+}
+
+.hc {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hc__accent,
+.hc__tail {
+  fill: var(--race-accent);
+}
+
+.hc__num {
+  font-family: var(--display);
+  font-size: 27px;
+  fill: #000;
+}
+
+/* Wheels roll in with the car (same curve as its slide) and the spin blur clears */
+.hc__spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hc-spin var(--run, 2.4s) cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) both;
+}
+
+@keyframes hc-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-1800deg);
+  }
+}
+
+.hc__blur {
+  animation: hc-blur var(--run, 2.4s) cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) both;
+}
+
+@keyframes hc-blur {
+  from {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* After the run-in: subtle suspension, light sweep, headlight shimmer */
+.hc__body {
+  animation: hc-bob 2.8s ease-in-out var(--settle, 3s) infinite;
+}
+
+@keyframes hc-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(1.6px);
+  }
+}
+
+.hc__sweep {
+  animation: hc-sweep 7s var(--ease) var(--settle, 3s) infinite;
+}
+
+@keyframes hc-sweep {
+  0% {
+    transform: skewX(-24deg) translateX(0);
+  }
+  45%,
+  100% {
+    transform: skewX(-24deg) translateX(1400px);
+  }
+}
+
+.hc__beam {
+  animation: hc-beam 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes hc-beam {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* Giant outlined race number over the photo */
@@ -2071,23 +2275,26 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  /* Phones/tablets: photo on top showing the car, copy below on black */
+  /* Phones/tablets: track + car on top, copy below on black */
   .hero {
     align-items: flex-end;
     padding-top: calc(52vw + 70px);
   }
 
-  .hero__photo {
+  .hero__scene {
+    --tw: 170vw;
+    --hz: calc((62vw + 90px) * 0.48);
     bottom: auto;
     height: calc(62vw + 90px);
   }
 
-  .hero__photo img {
-    object-position: 55% 50%;
+  .hero__scene-shade {
+    background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.88) 18%, rgba(0, 0, 0, 0.3) 38%, transparent 50%, transparent 72%, #000 100%);
   }
 
-  .hero__photo-shade {
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 25%, transparent 55%, #000 100%);
+  .hero__car {
+    right: 5vw;
+    width: 84vw;
   }
 
   .hero__number {

@@ -2,6 +2,8 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { INTRO } from './Splash'
 import { Button, ease } from './ui'
+import HeroCar from './HeroCar'
+import TrackScene from './TrackScene'
 
 const lines = [
   { text: 'WE BUILD.', cls: '' },
@@ -17,42 +19,62 @@ const streaks = [8, 17, 23, 31, 38, 46, 52, 61, 67, 74, 82, 90].map((top, i) => 
   delay: -((i * 7) % 10) / 10,
 }))
 
+// Car run-in: starts as the splash clears, settles on the right.
+const CAR_DELAY = INTRO + 0.15
+const CAR_RUN = 2.4
+
 export default function Hero() {
   const ref = useRef(null)
     const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
 
-  // Photo drifts and slowly zooms as the hero scrolls away.
-  const photoScale = useTransform(scrollYProgress, [0, 1], [1, 1.14])
-  const photoY = useTransform(scrollYProgress, [0, 1], ['0%', '12%'])
+  // Track drifts and slowly zooms, the car rolls down a touch, as the hero scrolls away.
+  const envScale = useTransform(scrollYProgress, [0, 1], [1, 1.12])
+  const envY = useTransform(scrollYProgress, [0, 1], ['0%', '10%'])
+  const carY = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
   const numY = useTransform(scrollYProgress, [0, 1], ['0%', '40%'])
   const copyY = useTransform(scrollYProgress, [0, 1], ['0%', '-22%'])
   const copyOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0])
 
   return (
     <section id="home" ref={ref} className="hero">
-      {/* Real photo: Mercedes-AMG GT3 at night, Spa-Francorchamps — by Tom Verdoot on Pexels
-          (pexels.com/photo/14905479), free under the Pexels License. Converted to black & white. */}
-      <motion.div
-        className="hero__photo"
-        aria-hidden="true"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.6, delay: Math.max(0, INTRO - 0.3), ease: 'easeOut' }}
-      >
-        <motion.picture style={{ scale: photoScale, y: photoY }}>
-          <source media="(max-width: 900px)" srcSet="/hero-car-mobile.jpg" />
-          <img
-            src="/hero-car.jpg"
-            srcSet="/hero-car-1280.jpg 1280w, /hero-car.jpg 2400w"
-            sizes="100vw"
-            alt=""
-            width="2400"
-            height="1349"
-            fetchpriority="high"
-          />
-        </motion.picture>
-        <span className="hero__photo-shade" />
-      </motion.div>
+      {/* Animated night circuit + SVG race car (no photos) */}
+      <div className="hero__scene" aria-hidden="true">
+        <motion.div
+          className="hero__env"
+          style={{ scale: envScale, y: envY }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.4, delay: Math.max(0, INTRO - 0.3), ease: 'easeOut' }}
+        >
+          <TrackScene />
+          <div className="hero__smoke">
+            <span />
+            <span />
+            <span />
+          </div>
+        </motion.div>
+        <span className="hero__scene-shade" />
+
+        <motion.span
+          className="hero__number"
+          style={{ y: numY }}
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.4, delay: INTRO + 0.2, ease }}
+        >
+          K76
+        </motion.span>
+
+        <motion.div className="hero__car" style={{ y: carY }}>
+          <motion.div
+            initial={{ x: '118%' }}
+            animate={{ x: '0%' }}
+            transition={{ delay: CAR_DELAY, duration: CAR_RUN, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <HeroCar delay={CAR_DELAY} duration={CAR_RUN} />
+          </motion.div>
+        </motion.div>
+      </div>
 
       <div className="hero__streaks" aria-hidden="true">
         {streaks.map((s, i) => (
@@ -87,8 +109,8 @@ export default function Hero() {
                 <motion.span
                   className={l.cls}
                   variants={{
-                    hidden: { x: '-105%', skewX: -18 },
-                    show: { x: '0%', skewX: 0, transition: { duration: 1, ease } },
+                    hidden: { y: '108%' },
+                    show: { y: '0%', transition: { duration: 1, ease } },
                   }}
                 >
                   {l.text}
@@ -100,7 +122,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: INTRO + 0.6, ease }}
+            transition={{ duration: 0.9, delay: INTRO + 0.9, ease }}
           >
             <p className="lead">
               We turn ambitious ideas into powerful digital experiences and business growth opportunities.
@@ -119,16 +141,6 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        <motion.span
-          className="hero__number"
-          aria-hidden="true"
-          style={{ y: numY }}
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.4, delay: INTRO + 0.2, ease }}
-        >
-          K76
-        </motion.span>
       </div>
 
       <motion.a
