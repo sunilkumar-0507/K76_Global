@@ -824,7 +824,7 @@ textarea {
   translate: 0 -58%;
   z-index: 0;
   font-family: var(--display);
-  font-size: clamp(14rem, 30vw, 30rem);
+  font-size: clamp(11rem, 24vw, 24rem);
   line-height: 1;
   color: transparent;
   -webkit-text-stroke: 2px rgba(255, 255, 255, 0.16);

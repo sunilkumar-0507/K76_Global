@@ -127,7 +127,7 @@ export default function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.4, delay: INTRO + 0.2, ease }}
         >
-          76
+          K76
         </motion.span>
       </div>
 
