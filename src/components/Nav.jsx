@@ -6,10 +6,8 @@ import { getLenis } from '../lib/smoothScroll'
 export function Logo() {
   return (
     <a href="#home" className="logo" aria-label="K76 Global — home">
-      <img src="/k76-logo.png" alt="" width="40" height="40" className="logo__mark" />
-      <span className="logo__text">
-        <strong>K76</strong> GLOBAL
-      </span>
+      <img src="/k76-wordmark.png" alt="" width="852" height="250" className="logo__mark" />
+      <span className="logo__text">GLOBAL</span>
     </a>
   )
 }

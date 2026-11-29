@@ -84,20 +84,6 @@ export const industries = [
 
 export const markets = ['USA', 'UK', 'AUSTRALIA', 'UAE', 'EUROPE', 'CANADA', 'SINGAPORE']
 
-// Globe markers (lat, lon) for the markets above.
-export const globeMarkers = [
-  { label: 'USA', lat: 40.7, lon: -74 },
-  { label: 'UK', lat: 51.5, lon: -0.1 },
-  { label: 'AUSTRALIA', lat: -33.9, lon: 151.2 },
-  { label: 'UAE', lat: 25.2, lon: 55.3 },
-  { label: 'EUROPE', lat: 50.1, lon: 8.7 },
-  { label: 'CANADA', lat: 43.7, lon: -79.4 },
-  { label: 'SINGAPORE', lat: 1.35, lon: 103.8 },
-]
-
-export const globeArcs = [
-  [0, 1], [1, 4], [4, 3], [3, 6], [6, 2], [5, 0], [5, 1], [3, 1], [0, 6],
-]
 
 // Replace with genuine projects (verified client details and measurable outcomes)
 // when they are ready to be published.

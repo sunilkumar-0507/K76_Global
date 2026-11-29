@@ -1,14 +1,15 @@
 import { useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
-import Backdrop from './components/Backdrop'
+import Splash from './components/Splash'
 import Nav from './components/Nav'
+import TireTracks from './components/TireTracks'
 import Hero from './components/Hero'
-import Vision from './components/Vision'
-import { ServiceSection } from './components/Services'
+import Banner from './components/Banner'
+import About from './components/About'
+import { ServiceSector } from './components/Services'
 import Combination from './components/Combination'
 import { Why, Process, Industries } from './components/Approach'
 import { GlobalReach, Portfolio, FinalCTA, Contact } from './components/Closing'
-import { Statement } from './components/motion'
 import { initSmoothScroll } from './lib/smoothScroll'
 import { statements, marketing, software } from './data/content'
 
@@ -17,26 +18,28 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <Backdrop />
+      <Splash />
+      <div className="asphalt" aria-hidden="true" />
       <div className="noise" aria-hidden="true" />
       <Nav />
       <main className="page">
+        <TireTracks />
         <Hero />
-        <Statement text={statements[0]} />
-        <Vision />
-        <Statement text={statements[1]} />
-        <ServiceSection data={marketing} tone="gold" />
-        <Statement text={statements[2]} />
-        <ServiceSection data={software} tone="cyan" reverse />
-        <Statement text={statements[3]} />
+        <Banner text={statements[0]} i={0} />
+        <About />
+        <Banner text={statements[1]} i={1} />
+        <ServiceSector data={marketing} shape="a" />
+        <Banner text={statements[2]} i={2} />
+        <ServiceSector data={software} shape="b" reverse />
+        <Banner text={statements[3]} i={3} />
         <Combination />
         <Why />
-        <Statement text={statements[4]} />
+        <Banner text={statements[4]} i={4} />
         <Process />
         <Industries />
         <GlobalReach />
         <Portfolio />
-        <Statement text={statements[5]} />
+        <Banner text={statements[5]} i={5} />
         <FinalCTA />
         <Contact />
       </main>

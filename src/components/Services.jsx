@@ -1,183 +1,99 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
-import { Button, Eyebrow, Reveal, SplitTitle } from './motion'
+import { motion } from 'framer-motion'
+import { Button, Reveal, Sector, SplitTitle, ease } from './ui'
 
-const ease = [0.22, 1, 0.36, 1]
+// Two invented circuit layouts (not real-world tracks).
+const circuits = {
+  a: 'M60 230 L300 230 C350 230 360 190 330 165 L250 110 C230 95 240 70 265 65 L320 55 C350 50 350 20 320 20 L120 20 C80 20 60 45 75 75 L110 140 C120 160 100 175 80 170 L60 165 C35 160 25 190 35 210 C42 224 50 230 60 230 Z',
+  b: 'M80 250 L250 250 C300 250 330 220 320 180 C312 150 280 150 270 125 C262 100 300 90 330 85 C365 80 370 40 340 30 L180 30 C150 30 140 55 160 75 L190 105 C205 120 190 140 170 135 L90 120 C55 113 40 140 45 170 L55 225 C58 240 66 250 80 250 Z',
+}
 
-/** Growth-engine visual: animated funnel → rising chart. */
-function MarketingVisual() {
-  const bars = [28, 42, 36, 58, 52, 74, 68, 92]
+function Circuit({ shape, name }) {
+  const d = circuits[shape]
+  const start = shape === 'a' ? { x: 180, y: 230 } : { x: 165, y: 250 }
   return (
-    <div className="visual visual--gold" aria-hidden="true">
-      <div className="visual__chrome">
-        <span />
-        <span />
-        <span />
-        <em>growth-engine</em>
-      </div>
-      <div className="mv">
-        <div className="mv__funnel">
-          {['Reach', 'Engage', 'Convert'].map((s, i) => (
-            <motion.div
-              key={s}
-              className="mv__stage"
-              style={{ width: `${100 - i * 22}%` }}
-              initial={{ opacity: 0, scaleX: 0.4 }}
-              whileInView={{ opacity: 1, scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, delay: 0.2 + i * 0.15, ease }}
-            >
-              {s}
-            </motion.div>
-          ))}
-        </div>
-        <div className="mv__chart">
-          {bars.map((b, i) => (
-            <motion.span
-              key={i}
-              className="mv__bar"
-              initial={{ height: 0 }}
-              whileInView={{ height: `${b}%` }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, delay: 0.4 + i * 0.07, ease }}
-            />
-          ))}
-          <svg className="mv__line" viewBox="0 0 100 100" preserveAspectRatio="none">
-            <motion.path
-              d="M0 80 L14 66 L28 70 L42 48 L56 52 L70 30 L84 34 L100 8"
-              fill="none"
-              strokeWidth="1.6"
-              vectorEffect="non-scaling-stroke"
-              initial={{ pathLength: 0 }}
-              whileInView={{ pathLength: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.8, delay: 0.6, ease }}
-            />
-          </svg>
-        </div>
-      </div>
-    </div>
+    <figure className="circuit">
+      <figcaption className="circuit__head">
+        <span>{name}</span>
+        <span className="circuit__live">
+          <i /> ON TRACK
+        </span>
+      </figcaption>
+      <svg viewBox="0 0 400 280" className="circuit__svg" aria-hidden="true">
+        <path d={d} className="circuit__edge" />
+        <path d={d} className="circuit__asphalt" />
+        <path d={d} className="circuit__centre" />
+        <motion.path
+          d={d}
+          className="circuit__draw"
+          initial={{ pathLength: 0 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 2.4, ease: 'easeInOut' }}
+        />
+        {/* start / finish */}
+        <g transform={`translate(${start.x - 5} ${start.y - 11})`}>
+          {[0, 1, 2, 3, 4, 5].map((r) =>
+            [0, 1].map((c) => (
+              <rect key={`${r}${c}`} x={c * 5} y={r * 3.7} width="5" height="3.7" fill={(r + c) % 2 ? '#000' : '#fff'} />
+            )),
+          )}
+        </g>
+        <circle r="7" className="circuit__car-glow">
+          <animateMotion dur="7s" repeatCount="indefinite" path={d} />
+        </circle>
+        <circle r="4" className="circuit__car">
+          <animateMotion dur="7s" repeatCount="indefinite" path={d} />
+        </circle>
+      </svg>
+    </figure>
   )
 }
 
-const code = [
-  ['k', 'const '],
-  ['f', 'product'],
-  ['p', ' = '],
-  ['k', 'await '],
-  ['f', 'k76.build'],
-  ['p', '({\n'],
-  ['s', '  idea'],
-  ['p', ': '],
-  ['g', '"your vision"'],
-  ['p', ',\n'],
-  ['s', '  stack'],
-  ['p', ': ['],
-  ['g', '"web"'],
-  ['p', ', '],
-  ['g', '"mobile"'],
-  ['p', ', '],
-  ['g', '"ai"'],
-  ['p', '],\n'],
-  ['s', '  scale'],
-  ['p', ': '],
-  ['k', 'true'],
-  ['p', ',\n});\n\n'],
-  ['f', 'product'],
-  ['p', '.'],
-  ['f', 'launch'],
-  ['p', '();'],
-]
-const totalChars = code.reduce((n, [, t]) => n + t.length, 0)
-
-/** Innovation-engine visual: a code editor that types itself. */
-function SoftwareVisual() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, amount: 0.4 })
-  const [n, setN] = useState(0)
-
-  useEffect(() => {
-    if (!inView) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setN(totalChars)
-      return
-    }
-    const id = setInterval(() => setN((c) => (c >= totalChars ? c : c + 1)), 28)
-    return () => clearInterval(id)
-  }, [inView])
-
-  let left = n
+export function ServiceSector({ data, shape, reverse = false }) {
   return (
-    <div className="visual visual--cyan" ref={ref} aria-hidden="true">
-      <div className="visual__chrome">
-        <span />
-        <span />
-        <span />
-        <em>launch.js</em>
-      </div>
-      <pre className="sv__code">
-        {code.map(([cls, text], i) => {
-          if (left <= 0) return null
-          const part = text.slice(0, left)
-          left -= text.length
-          return (
-            <span key={i} className={`tk-${cls}`}>
-              {part}
-            </span>
-          )
-        })}
-        <span className="sv__caret" />
-      </pre>
-      <div className={`sv__status ${n >= totalChars ? 'is-live' : ''}`}>
-        <span className="sv__dot" />
-        {n >= totalChars ? 'Deployed · scaling' : 'Compiling…'}
-      </div>
-    </div>
-  )
-}
-
-export function ServiceSection({ data, tone, reverse = false }) {
-  const Visual = tone === 'gold' ? MarketingVisual : SoftwareVisual
-  return (
-    <section id={data.id} className={`section services services--${tone}`}>
-      <div className={`container services__head ${reverse ? 'is-reverse' : ''}`}>
-        <div className="services__copy">
-          <Eyebrow tone={tone}>{data.label}</Eyebrow>
-          <SplitTitle className="h2" text={data.title} />
+    <section id={data.id} className="section sector-sec">
+      <div className={`container sector-sec__head ${reverse ? 'is-reverse' : ''}`}>
+        <div className="sector-sec__copy">
+          <Sector>{data.label}</Sector>
+          <SplitTitle className="h2" text={data.title} outline={reverse ? [2, 3] : [3, 4]} />
           <Reveal delay={0.1}>
             <p className="lead">{data.intro}</p>
             <p className="muted">{data.body}</p>
-            <Button href="#contact" variant={tone === 'gold' ? 'gold' : 'primary'}>
+            <Button href="#contact" variant={reverse ? 'ghost' : 'solid'}>
               {data.cta}
             </Button>
           </Reveal>
         </div>
-        <Reveal className="services__visual" delay={0.15} y={60}>
-          <Visual />
+        <Reveal delay={0.15} y={60}>
+          <Circuit shape={shape} name={data.label.split('/ ')[1]} />
         </Reveal>
       </div>
 
       <div className="container">
-        <Reveal as="p" className="services__label" y={12}>
-          Our expertise
-        </Reveal>
-        <ul className="svc-grid">
-          {data.services.map(([name, desc], i) => (
-            <motion.li
-              key={name}
-              className="svc"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.7, delay: (i % 4) * 0.08, ease }}
-            >
-              <span className="svc__num">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="svc__name">{name}</h3>
-              <p className="svc__desc">{desc}</p>
-              <span className="svc__glow" aria-hidden="true" />
-            </motion.li>
-          ))}
-        </ul>
+        <div className="tower">
+          <div className="tower__head" aria-hidden="true">
+            <span>POS</span>
+            <span>OUR EXPERTISE</span>
+            <span className="tower__head-desc">WHAT IT DELIVERS</span>
+          </div>
+          <ol className="tower__list">
+            {data.services.map(([name, desc], i) => (
+              <motion.li
+                key={name}
+                className="tower__row"
+                initial={{ opacity: 0, x: -40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{ duration: 0.6, delay: (i % 4) * 0.06, ease }}
+              >
+                <span className="tower__pos">P{i + 1}</span>
+                <h3 className="tower__name">{name}</h3>
+                <p className="tower__desc">{desc}</p>
+                <span className="tower__tread" aria-hidden="true" />
+              </motion.li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   )

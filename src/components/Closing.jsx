@@ -1,63 +1,62 @@
-import { lazy, Suspense, useState } from 'react'
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Button, Eyebrow, Reveal, SplitTitle, Arrow } from './motion'
+import { Arrow, Button, Reveal, Sector, SplitTitle, ease } from './ui'
 import { sendEnquiry } from '../lib/sendEnquiry'
-import { markets, globeMarkers, globeArcs, workCategories, budgets } from '../data/content'
-
-const Globe = lazy(() => import('./Globe'))
-
-const ease = [0.22, 1, 0.36, 1]
+import { markets, workCategories, budgets } from '../data/content'
 
 export function GlobalReach() {
   return (
     <section className="section reach">
       <div className="container reach__grid">
         <div className="reach__copy">
-          <Eyebrow>THINK GLOBAL. BUILD WITHOUT BOUNDARIES.</Eyebrow>
-          <SplitTitle className="h2" text="One Partner. A World of Possibilities." accent={[3, 4, 5]} />
+          <Sector>THINK GLOBAL. BUILD WITHOUT BOUNDARIES.</Sector>
+          <SplitTitle className="h2" text="One Partner. A World of Possibilities." outline={[3, 4, 5]} />
           <Reveal>
             <p className="lead">Great ideas have no geographical boundaries.</p>
             <p className="muted">
               We collaborate with ambitious businesses across international markets, delivering digital strategies and
               technology solutions designed for a connected world.
             </p>
+            <p className="reach__tag">Different markets. Different opportunities. One shared ambition to grow.</p>
           </Reveal>
-          <ul className="markets">
+        </div>
+
+        <div className="calendar">
+          <div className="calendar__head" aria-hidden="true">
+            <span>RND</span>
+            <span>MARKET</span>
+          </div>
+          <ol>
             {markets.map((m, i) => (
               <motion.li
                 key={m}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 + i * 0.06, ease }}
+                className="calendar__row"
+                initial={{ opacity: 0, x: 60 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.8 }}
+                transition={{ duration: 0.6, delay: i * 0.05, ease }}
               >
-                {m}
+                <span className="calendar__rnd">R{String(i + 1).padStart(2, '0')}</span>
+                <span className="calendar__name">{m}</span>
+                <span className="calendar__flag" aria-hidden="true" />
               </motion.li>
             ))}
-          </ul>
-          <Reveal as="p" className="reach__tag" delay={0.3}>
-            Different markets. Different opportunities. One shared ambition to grow.
-          </Reveal>
+          </ol>
         </div>
-        <Reveal className="reach__globe" y={60}>
-          <Suspense fallback={null}>
-            <Globe markers={globeMarkers} arcs={globeArcs} showLabels speed={0.08} startLon={40} />
-          </Suspense>
-        </Reveal>
       </div>
     </section>
   )
 }
 
-const patterns = ['pat--grid', 'pat--rings', 'pat--waves', 'pat--nodes']
+const treads = ['tread--chevron', 'tread--block', 'tread--rib', 'tread--wet']
 
 export function Portfolio() {
   return (
     <section id="work" className="section work">
       <div className="container">
-        <Eyebrow tone="violet">SELECTED WORK</Eyebrow>
+        <Sector>SELECTED WORK</Sector>
         <div className="work__head">
-          <SplitTitle className="h2" text="Ideas Into Execution. Execution Into Impact." accent={[3, 4, 5]} />
+          <SplitTitle className="h2" text="Ideas Into Execution. Execution Into Impact." outline={[3, 4, 5]} />
           <Reveal>
             <p className="muted">
               Explore our approach to building digital experiences, developing software and creating marketing
@@ -80,9 +79,7 @@ export function Portfolio() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.9, delay: (i % 2) * 0.12, ease }}
             >
-              <div className={`work__art ${patterns[i]}`} aria-hidden="true">
-                <span className="work__art-glow" />
-              </div>
+              <div className={`work__tread ${treads[i]}`} aria-hidden="true" />
               <div className="work__body">
                 <span className="work__num">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{name}</h3>
@@ -99,17 +96,29 @@ export function Portfolio() {
   )
 }
 
+/** Waving chequered flag built from columns that ripple out of phase. */
+function Flag() {
+  return (
+    <div className="flag" aria-hidden="true">
+      <span className="flag__pole" />
+      <div className="flag__cloth">
+        {Array.from({ length: 14 }).map((_, i) => (
+          <span key={i} className={i % 2 ? 'is-odd' : undefined} style={{ animationDelay: `${i * -0.09}s` }} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function FinalCTA() {
   return (
     <section className="final">
-      <div className="final__rings" aria-hidden="true">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <span key={i} style={{ animationDelay: `${i * -1.3}s` }} />
-        ))}
-      </div>
       <div className="container final__inner">
-        <Eyebrow tone="gold">YOUR NEXT CHAPTER STARTS NOW</Eyebrow>
-        <SplitTitle as="h2" className="h1 center" text="Don't Just Imagine What's Possible. Build It." accent={[5, 6]} />
+        <Reveal y={30}>
+          <Flag />
+        </Reveal>
+        <Sector>YOUR NEXT CHAPTER STARTS NOW</Sector>
+        <SplitTitle as="h2" className="h1 center" text="Don't Just Imagine What's Possible. Build It." outline={[5, 6]} />
         <Reveal delay={0.15}>
           <p className="lead center">Your next business opportunity could start with one conversation.</p>
           <p className="muted center final__body">
@@ -207,14 +216,18 @@ export function Contact() {
     <section id="contact" className="section contact">
       <div className="container contact__grid">
         <div className="contact__intro">
-          <Eyebrow>CONTACT</Eyebrow>
-          <SplitTitle className="h2" text="Tell Us What You're Planning." accent={[4]} />
+          <Sector>CONTACT</Sector>
+          <SplitTitle className="h2" text="Tell Us What You're Planning." outline={[4]} />
           <Reveal>
             <p className="muted">Let's understand your requirements and explore how we can help.</p>
           </Reveal>
         </div>
 
-        <Reveal className="contact__panel" y={50}>
+        <Reveal className="entry" y={50}>
+          <div className="entry__head" aria-hidden="true">
+            <span>ENTRY FORM</span>
+            <span className="entry__no">K76</span>
+          </div>
           <AnimatePresence mode="wait">
             {status === 'sent' ? (
               <motion.div
@@ -326,7 +339,7 @@ export function Contact() {
                   </p>
                 )}
 
-                <button type="submit" className="btn btn--primary btn--block field--full" disabled={status === 'sending'}>
+                <button type="submit" className="btn btn--solid btn--block field--full" disabled={status === 'sending'}>
                   <span>{status === 'sending' ? 'SENDING…' : 'SEND YOUR ENQUIRY'}</span>
                   <Arrow />
                 </button>
